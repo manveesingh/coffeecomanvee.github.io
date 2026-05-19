@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coffee Co. — Brewed to Perfection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #f7ede2;
+  --cream-mid: #ede0cf;
+  --brown-dark: #1e0e04;
+  --brown-rich: #2c1507;
+  --brown-mid: #5c2d0e;
+  --brown-light: #8b4513;
+  --amber: #c4622d;
+  --amber-light: #d4712f;
+  --gold: #c9960c;
+  --gold-light: #e8b84b;
+  --text-cream: #f5ede3;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--brown-rich); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 4rem; height:68px;
+  background:rgba(30,14,4,0.88); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.05); transition:background .3s;
+}
+nav.scrolled { background:rgba(30,14,4,0.97); }
+.nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.nav-logo img { width:36px; height:36px; border-radius:50%; object-fit:cover; border:1.5px solid var(--amber); }
+.nav-logo-text { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:var(--cream); line-height:1; }
+.nav-logo-text span { display:block; font-family:'DM Sans',sans-serif; font-size:.55rem; font-weight:400; letter-spacing:3.5px; text-transform:uppercase; color:rgba(245,237,227,.4); margin-top:2px; }
+.nav-links { display:flex; align-items:center; gap:2.5rem; list-style:none; }
+.nav-links a { text-decoration:none; color:rgba(245,237,227,.75); font-size:.83rem; font-weight:500; position:relative; transition:color .2s; }
+.nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--amber); transition:width .3s; }
+.nav-links a:hover { color:var(--cream); }
+.nav-links a:hover::after { width:100%; }
+.cart-btn { display:flex !important; align-items:center; gap:8px; background:var(--amber); color:var(--cream) !important; padding:8px 20px; border-radius:100px; font-size:.78rem !important; font-weight:600 !important; transition:background .2s, transform .15s !important; }
+.cart-btn::after { display:none !important; }
+.cart-btn:hover { background:var(--amber-light) !important; transform:translateY(-1px); }
+.cart-count { background:var(--brown-dark); color:var(--gold-light); border-radius:100px; padding:1px 7px; font-size:.7rem; font-weight:700; }
+
+/* HERO */
+.hero { position:relative; height:100vh; min-height:620px; display:flex; align-items:flex-end; overflow:hidden; }
+.hero-bg {
+  position:absolute; inset:0;
+  background: linear-gradient(to bottom,rgba(15,6,1,.25) 0%,rgba(15,6,1,.05) 45%,rgba(15,6,1,.78) 100%),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=85') center/cover no-repeat;
+  transform:scale(1.06); animation:heroZoom 14s ease-out forwards;
+}
+@keyframes heroZoom { to { transform:scale(1); } }
+.hero-content { position:relative; z-index:2; width:100%; padding:0 5rem 7rem; animation:fadeUp .9s ease .4s both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+.hero-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(196,98,45,.18); border:1px solid rgba(196,98,45,.35); padding:5px 14px; border-radius:100px; margin-bottom:1.4rem; font-size:.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); font-weight:600; }
+.hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold-light); }
+h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3.2rem,7vw,6.5rem); font-weight:700; color:var(--cream); line-height:1.0; margin-bottom:1.4rem; }
+h1 em { font-style:italic; color:#f0c27a; }
+.hero-sub { font-size:.95rem; color:rgba(245,237,227,.65); font-weight:300; max-width:400px; line-height:1.75; margin-bottom:2.5rem; }
+.hero-ctas { display:flex; gap:1.2rem; align-items:center; }
+.btn-primary { background:var(--amber); color:var(--cream); padding:13px 30px; border-radius:100px; text-decoration:none; font-weight:600; font-size:.85rem; box-shadow:0 6px 24px rgba(196,98,45,.4); transition:background .2s,transform .15s,box-shadow .2s; }
+.btn-primary:hover { background:var(--amber-light); transform:translateY(-2px); box-shadow:0 10px 32px rgba(196,98,45,.5); }
+.btn-ghost { color:rgba(245,237,227,.75); text-decoration:none; font-size:.85rem; display:flex; align-items:center; gap:6px; transition:color .2s; }
+.btn-ghost .arrow { transition:transform .2s; }
+.btn-ghost:hover { color:var(--cream); }
+.btn-ghost:hover .arrow { transform:translateX(5px); }
+
+/* CHEVRON */
+.chevron { position:relative; height:72px; background:var(--cream); }
+.chevron::before { content:''; position:absolute; top:0; left:0; right:0; height:72px; background:var(--brown-dark); clip-path:polygon(0 0,100% 0,50% 100%); }
+
+/* SECTIONS */
+.section { padding:4.5rem 5rem; }
+.section-header { text-align:center; margin-bottom:3rem; }
+.eyebrow { font-size:.6rem; letter-spacing:4px; text-transform:uppercase; color:var(--amber); font-weight:600; margin-bottom:.7rem; display:block; }
+.section-header h2 { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700; color:var(--brown-dark); line-height:1.15; }
+.section-header p { margin-top:.75rem; font-size:.88rem; color:var(--brown-mid); line-height:1.7; max-width:480px; margin-left:auto; margin-right:auto; }
+
+/* DRINK CARDS */
+.drinks-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; max-width:960px; margin:0 auto; }
+.drink-card { background:#fff; border-radius:18px; overflow:hidden; cursor:pointer; position:relative; box-shadow:0 2px 14px rgba(30,14,4,.07); transition:transform .35s cubic-bezier(.34,1.2,.64,1),box-shadow .3s; }
+.drink-card:hover { transform:translateY(-8px); box-shadow:0 20px 48px rgba(30,14,4,.16); }
+.drink-card:hover .drink-img { transform:scale(1.07); }
+.drink-img-wrap { height:165px; overflow:hidden; position:relative; }
+.drink-img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
+.origin-badge { position:absolute; top:10px; right:10px; background:rgba(30,14,4,.72); color:var(--gold-light); font-size:.58rem; letter-spacing:2px; text-transform:uppercase; padding:4px 9px; border-radius:100px; font-weight:600; backdrop-filter:blur(6px); }
+.drink-info { padding:1.1rem 1.1rem 1.2rem; display:flex; align-items:center; justify-content:space-between; }
+.drink-name { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:700; color:var(--brown-dark); line-height:1.2; }
+.drink-meta { font-size:.7rem; color:var(--brown-light); margin-top:3px; }
+.add-btn { width:32px; height:32px; border-radius:50%; background:var(--amber); color:#fff; border:none; cursor:pointer; font-size:1.15rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s,transform .25s; line-height:1; }
+.add-btn:hover { background:var(--brown-mid); transform:rotate(90deg) scale(1.15); }
+.view-hint { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(30,14,4,.9) 0%,transparent 100%); color:var(--gold-light); font-size:.62rem; letter-spacing:2.5px; text-transform:uppercase; text-align:center; padding:16px 0 10px; opacity:0; transition:opacity .3s; pointer-events:none; font-weight:600; }
+.drink-card:hover .view-hint { opacity:1; }
+
+/* PANEL OVERLAY */
+.panel-overlay { position:fixed; inset:0; z-index:300; background:rgba(15,6,1,0); pointer-events:none; transition:background .4s; }
+.panel-overlay.active { background:rgba(15,6,1,.65); pointer-events:all; }
+
+/* DETAIL PANEL */
+.detail-panel { position:fixed; bottom:0; left:0; right:0; z-index:301; background:var(--cream); border-radius:28px 28px 0 0; max-height:90vh; overflow-y:auto; transform:translateY(100%); transition:transform .45s cubic-bezier(.32,1,.5,1); padding-bottom:3rem; }
+.detail-panel.open { transform:translateY(0); }
+.panel-handle { width:44px; height:4px; border-radius:2px; background:rgba(92,45,14,.25); margin:14px auto 0; }
+.panel-header { display:grid; grid-template-columns:1fr 1fr; min-height:280px; }
+.panel-img { width:100%; height:280px; object-fit:cover; border-radius:18px 0 0 0; }
+.panel-hero-info { background:var(--brown-dark); color:var(--cream); padding:2.5rem 2rem; display:flex; flex-direction:column; justify-content:flex-end; border-radius:0 18px 0 0; }
+.panel-eyebrow { font-size:.58rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--gold-light); font-weight:600; margin-bottom:.6rem; }
+.panel-title { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:700; line-height:1.05; margin-bottom:.6rem; }
+.panel-tagline { font-size:.82rem; color:rgba(245,237,227,.6); line-height:1.6; font-style:italic; }
+.panel-price-row { display:flex; align-items:center; justify-content:space-between; margin-top:1.4rem; }
+.panel-price { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:var(--gold-light); }
+.add-to-cart-btn { background:var(--amber); color:#fff; border:none; cursor:pointer; padding:10px 22px; border-radius:100px; font-family:'DM Sans',sans-serif; font-size:.8rem; font-weight:600; transition:background .2s,transform .15s; }
+.add-to-cart-btn:hover { background:var(--amber-light); transform:scale(1.04); }
+.close-btn { position:absolute; top:18px; right:20px; background:rgba(30,14,4,.7); color:var(--cream); border:none; cursor:pointer; width:34px; height:34px; border-radius:50%; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:background .2s; z-index:10; }
+.close-btn:hover { background:var(--brown-mid); }
+
+/* TABS */
+.panel-body { padding:0 2.5rem; }
+.tabs { display:flex; border-bottom:1px solid var(--cream-mid); margin-bottom:2rem; overflow-x:auto; }
+.tab-btn { background:none; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:500; color:var(--brown-light); padding:1rem 1.4rem; white-space:nowrap; position:relative; transition:color .2s; }
+.tab-btn.active { color:var(--brown-dark); font-weight:600; }
+.tab-btn::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--amber); transform:scaleX(0); transition:transform .25s; }
+.tab-btn.active::after { transform:scaleX(1); }
+.tab-panel { display:none; animation:tabFade .3s ease; }
+.tab-panel.active { display:block; }
+@keyframes tabFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ORIGIN TAB */
+.origin-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.2rem; }
+.origin-stat { background:#fff; border-radius:14px; padding:1.2rem 1.4rem; border-left:3px solid var(--amber); }
+.origin-stat .label { font-size:.6rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--amber); font-weight:600; margin-bottom:.4rem; }
+.origin-stat .value { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:var(--brown-dark); }
+.origin-stat .sub { font-size:.72rem; color:var(--brown-mid); margin-top:2px; }
+.origin-story { background:#fff; border-radius:14px; padding:1.4rem; font-size:.84rem; color:var(--brown-mid); line-height:1.8; }
+.origin-story strong { color:var(--brown-dark); font-weight:600; }
+
+/* ROAST TAB */
+.roast-steps { display:flex; flex-direction:column; gap:1rem; }
+.roast-step { display:flex; gap:1.2rem; align-items:flex-start; background:#fff; border-radius:14px; padding:1.2rem 1.4rem; }
+.roast-num { width:32px; height:32px; border-radius:50%; background:var(--brown-dark); color:var(--gold-light); font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.roast-step h4 { font-size:.85rem; font-weight:600; color:var(--brown-dark); margin-bottom:.3rem; }
+.roast-step p { font-size:.78rem; color:var(--brown-mid); line-height:1.6; }
+
+/* BREW TAB */
+.brew-method { display:flex; align-items:center; gap:.8rem; background:var(--brown-dark); border-radius:14px; padding:1.2rem 1.4rem; margin-bottom:1.2rem; }
+.brew-icon { font-size:1.4rem; }
+.brew-method h4 { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--cream); font-weight:700; }
+.brew-method p { font-size:.72rem; color:rgba(245,237,227,.6); margin-top:2px; }
+.brew-steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.brew-step { background:#fff; border-radius:14px; padding:1.1rem 1.2rem; }
+.brew-step .step-num { font-size:.58rem; letter-spacing:2px; text-transform:uppercase; color:var(--amber); font-weight:700; margin-bottom:.4rem; }
+.brew-step p { font-size:.78rem; color:var(--brown-mid); line-height:1.6; }
+
+/* BENEFITS TAB */
+.benefits-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.benefit-card { background:#fff; border-radius:14px; padding:1.3rem; text-align:center; }
+.benefit-icon { width:44px; height:44px; border-radius:50%; background:var(--cream-mid); margin:0 auto .8rem; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+.benefit-card h4 { font-size:.82rem; font-weight:600; color:var(--brown-dark); margin-bottom:.35rem; }
+.benefit-card p { font-size:.72rem; color:var(--brown-mid); line-height:1.6; }
+
+/* DEALS */
+.deals-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; max-width:960px; margin:0 auto; }
+.deal-card { border-radius:18px; overflow:hidden; position:relative; height:210px; cursor:pointer; }
+.deal-card img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.deal-card:hover img { transform:scale(1.07); }
+.deal-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(30,14,4,.78) 0%,rgba(30,14,4,.28) 100%); padding:1.6rem; display:flex; flex-direction:column; justify-content:flex-end; }
+.deal-tag { font-size:.58rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); font-weight:700; margin-bottom:.4rem; }
+.deal-title { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--cream); }
+.deal-sub { font-size:.75rem; color:rgba(245,237,227,.65); margin-top:4px; }
+
+/* FOOTER */
+.footer-chevron { position:relative; height:72px; background:var(--brown-dark); }
+.footer-chevron::before { content:''; position:absolute; top:0; left:0; right:0; height:72px; background:var(--cream); clip-path:polygon(0 0,100% 0,50% 100%); }
+footer { background:var(--brown-dark); color:var(--cream); position:relative; overflow:hidden; }
+.footer-beans-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400&q=60') center/cover; opacity:.12; }
+.footer-inner { position:relative; z-index:2; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.5rem; padding:3.5rem 5rem 2.5rem; }
+.footer-brand-name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; margin-bottom:.5rem; }
+.footer-brand p { font-size:.8rem; color:rgba(245,237,227,.45); line-height:1.7; max-width:220px; margin-top:.4rem; }
+.footer-col h4 { font-size:.58rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--amber); font-weight:700; margin-bottom:1rem; }
+.footer-col p, .footer-col a { font-size:.8rem; color:rgba(245,237,227,.55); line-height:1.9; text-decoration:none; display:block; transition:color .2s; }
+.footer-col a:hover { color:var(--cream); }
+.footer-bottom { position:relative; z-index:2; padding:1.2rem 5rem; border-top:1px solid rgba(255,255,255,.06); font-size:.7rem; color:rgba(245,237,227,.25); text-align:center; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s}
+.d4{transition-delay:.32s} .d5{transition-delay:.40s} .d6{transition-delay:.48s}
+
+/* TOAST */
+.toast { position:fixed; bottom:2rem; right:2rem; z-index:999; background:var(--brown-dark); color:var(--cream); padding:.85rem 1.3rem; border-radius:12px; font-size:.8rem; font-weight:500; box-shadow:0 8px 30px rgba(0,0,0,.35); border-left:3px solid var(--amber); transform:translateY(120px); opacity:0; transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s; max-width:280px; }
+.toast.show { transform:translateY(0); opacity:1; }
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  .hero-content{padding:0 2rem 5rem;}
+  .section{padding:3rem 1.8rem;}
+  .drinks-grid{grid-template-columns:repeat(2,1fr);}
+  .panel-header{grid-template-columns:1fr;}
+  .panel-img{border-radius:18px 18px 0 0; height:220px;}
+  .panel-hero-info{border-radius:0;}
+  .origin-grid,.brew-steps,.benefits-grid{grid-template-columns:1fr;}
+  .deals-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr; padding:2.5rem 2rem;}
+  .footer-bottom{padding:1rem 2rem;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=80&q=80" alt="Logo"/>
+    <div class="nav-logo-text">Coffee Co.<span>Est. 2019 · Pune</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="cart-btn">Cart <span class="cart-count" id="cartCount">0</span></a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Artisan · Single Origin · Pune, Maharashtra</div>
+    <h1>Brewed to<br/><em>Perfection</em></h1>
+    <p class="hero-sub">Every cup carries a story — from the hands that picked the cherry, to the roaster who unlocked its soul, to you.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#story" class="btn-ghost">Our Story <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="chevron"></div>
+
+<section class="section" id="menu">
+  <div class="section-header reveal">
+    <span class="eyebrow">Tap any cup to learn its story</span>
+    <h2>Featured Drinks</h2>
+    <p>Each recipe is built around a single-origin bean — chosen for its character, not convenience.</p>
+  </div>
+  <div class="drinks-grid">
+    <div class="drink-card reveal d1" onclick="openPanel('cappuccino')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80" alt="Cappuccino"/>
+        <div class="origin-badge">Ethiopia</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Cappuccino</div><div class="drink-meta">₹220 · Medium Roast</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Cappuccino',220)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+    <div class="drink-card reveal d2" onclick="openPanel('macchiato')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=600&q=80" alt="Caramel Macchiato"/>
+        <div class="origin-badge">Colombia</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Caramel Macchiato</div><div class="drink-meta">₹270 · Light Roast</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Caramel Macchiato',270)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+    <div class="drink-card reveal d3" onclick="openPanel('espresso')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80" alt="Espresso"/>
+        <div class="origin-badge">Brazil</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Espresso</div><div class="drink-meta">₹160 · Dark Roast</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Espresso',160)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+    <div class="drink-card reveal d4" onclick="openPanel('frappe')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Frappe"/>
+        <div class="origin-badge">Guatemala</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Frappe</div><div class="drink-meta">₹290 · Medium Roast</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Frappe',290)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+    <div class="drink-card reveal d5" onclick="openPanel('americano')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80" alt="Americano"/>
+        <div class="origin-badge">Kenya</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Americano</div><div class="drink-meta">₹190 · Dark Roast</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Americano',190)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+    <div class="drink-card reveal d6" onclick="openPanel('vietfrappe')">
+      <div class="drink-img-wrap">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80" alt="Vietnamese Frappe"/>
+        <div class="origin-badge">Vietnam</div>
+      </div>
+      <div class="drink-info">
+        <div><div class="drink-name">Vietnamese Frappe</div><div class="drink-meta">₹280 · Medium-Dark</div></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart('Vietnamese Frappe',280)">+</button>
+      </div>
+      <div class="view-hint">Tap to explore ↑</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="story">
+  <div class="section-header reveal">
+    <span class="eyebrow">Limited time</span>
+    <h2>Special Offers</h2>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card reveal d1">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80" alt="Buy 1 Get 1"/>
+      <div class="deal-overlay">
+        <span class="deal-tag">Every Monday</span>
+        <div class="deal-title">Buy 1, Get 1</div>
+        <div class="deal-sub">On all hot beverages · No code needed</div>
+      </div>
+    </div>
+    <div class="deal-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Student Deal"/>
+      <div class="deal-overlay">
+        <span class="deal-tag">Wed & Thu · Students</span>
+        <div class="deal-title">Free Snack</div>
+        <div class="deal-sub">Show your student ID · Any drink qualifies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-chevron"></div>
+<footer id="contact">
+  <div class="footer-beans-bg"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Coffee Co.</div>
+      <p>Small batch. Big soul. We believe every bean has a story worth telling.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <p>Mon – Fri: 8AM – 10PM</p>
+      <p>Saturday: 9AM – 11PM</p>
+      <p>Sunday: 9AM – 9PM</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a href="mailto:hello@coffeeco.com">hello@coffeeco.com</a>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <p>Pune, Maharashtra</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Coffee Co. All Rights Reserved.</div>
+</footer>
+
+<div class="panel-overlay" id="overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detailPanel">
+  <button class="close-btn" onclick="closePanel()">✕</button>
+  <div class="panel-handle"></div>
+  <div class="panel-header">
+    <img class="panel-img" id="panelImg" src="" alt=""/>
+    <div class="panel-hero-info">
+      <div class="panel-eyebrow" id="panelEyebrow"></div>
+      <div class="panel-title" id="panelTitle"></div>
+      <div class="panel-tagline" id="panelTagline"></div>
+      <div class="panel-price-row">
+        <div class="panel-price" id="panelPrice"></div>
+        <button class="add-to-cart-btn" id="panelCartBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('origin',this)">🌍 Origin</button>
+      <button class="tab-btn" onclick="switchTab('roast',this)">🔥 Roast</button>
+      <button class="tab-btn" onclick="switchTab('brew',this)">☕ Brew Guide</button>
+      <button class="tab-btn" onclick="switchTab('benefits',this)">✨ Benefits</button>
+    </div>
+    <div class="tab-panel active" id="tab-origin"></div>
+    <div class="tab-panel" id="tab-roast"></div>
+    <div class="tab-panel" id="tab-brew"></div>
+    <div class="tab-panel" id="tab-benefits"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const coffees = {
+  cappuccino: {
+    name:'Cappuccino', price:220,
+    img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=900&q=85',
+    eyebrow:'Single Origin · Ethiopia',
+    tagline:'"Milk and espresso in perfect harmony — velvety, bold, and deeply comforting."',
+    origin:{ country:'Ethiopia', region:'Yirgacheffe', altitude:'1,800–2,200m', process:'Washed', bean:'Arabica Heirloom', harvest:'Oct – Jan',
+      story:'The Yirgacheffe region of southern Ethiopia is widely considered the birthplace of coffee. These <strong>heirloom Arabica varieties</strong> grow at extraordinary altitude in rich volcanic soil, producing beans with a natural brightness that needs no additives. Our farmer partners practice shade-grown cultivation — preserving biodiversity while deepening flavour complexity. Each harvest is hand-sorted twice before processing.' },
+    roast:[
+      {step:'Green Bean Selection', desc:'Only Grade 1 beans — defect-free, uniform size — are selected. Anything less is rejected before roasting begins.'},
+      {step:'Drying & Moisture Check', desc:'Beans are rested to 11% moisture content. Too dry and the roast burns; too wet and flavour is muted.'},
+      {step:'Medium Roast at 205°C', desc:'Roasted in 12-minute small batches at 205°C — bringing out Yirgacheffe\'s signature jasmine and citrus notes without scorching delicate oils.'},
+      {step:'Rest & Degassing', desc:'Freshly roasted beans are rested 24–48 hours to allow CO₂ to escape, ensuring a clean, balanced extraction in your cup.'}
+    ],
+    brew:{method:'Espresso Machine', temp:'93°C', ratio:'1:2.5', time:'25–28 sec',
+      steps:['Grind 18g of beans to a fine, salt-like texture','Tamp firmly and evenly at 30 lbs pressure','Pull a 25–28 sec shot into a pre-warmed cup','Steam 120ml milk to 65°C — glossy, not bubbly','Pour milk in a circular motion, tilt cup slightly','Finish with 1 cm of thick microfoam on top']},
+    benefits:[
+      {icon:'🧠', title:'Mental Clarity', desc:'Moderate caffeine (75mg) improves focus and reaction time without overstimulation.'},
+      {icon:'🦴', title:'Bone Health', desc:'Milk provides calcium and Vitamin D. One cappuccino = ~20% of your daily calcium intake.'},
+      {icon:'🫀', title:'Antioxidants', desc:'Ethiopian coffee is exceptionally high in chlorogenic acid — a powerful anti-inflammatory antioxidant.'},
+      {icon:'😌', title:'Mood Boost', desc:'Caffeine combined with warm milk triggers serotonin production, reducing stress and lifting mood.'}
+    ]
+  },
+  macchiato: {
+    name:'Caramel Macchiato', price:270,
+    img:'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=900&q=85',
+    eyebrow:'Single Origin · Colombia',
+    tagline:'"Sweet vanilla clouds, bold espresso beneath — layered like the Andes themselves."',
+    origin:{ country:'Colombia', region:'Huila', altitude:'1,600–1,900m', process:'Washed', bean:'Castillo Arabica', harvest:'Oct – Feb',
+      story:'Huila sits at the foot of the Andes and is one of Colombia\'s most celebrated coffee regions. The <strong>Castillo variety</strong> grown here is renowned for its caramel sweetness and clean, bright acidity. Small family farms (averaging just 2 hectares) cultivate these beans under banana-tree canopy, adding natural sweetness to the microclimate.' },
+    roast:[
+      {step:'Cherry Picking', desc:'Only fully-ripe red cherries are picked by hand — this alone sets Colombian specialty apart from commercial grade.'},
+      {step:'Wet Processing', desc:'Beans are pulped, fermented for 24 hours, then washed with mountain spring water to remove fruit residue cleanly.'},
+      {step:'Light-Medium Roast at 195°C', desc:'Roasted gently to preserve the natural caramel and brown sugar tasting notes inherent to Huila terroir.'},
+      {step:'Quality Cup Test', desc:'Every batch is cupped before release. Only scores of 84+ on the SCA scale make it to the menu.'}
+    ],
+    brew:{method:'Espresso + Steamed Milk', temp:'92°C', ratio:'1:3', time:'23–26 sec',
+      steps:['Add vanilla syrup (15ml) to base of a tall glass','Pour 150ml steamed milk gently over the syrup','Pull a double espresso shot (36ml) separately','Slowly pour espresso over the back of a spoon','Watch the beautiful layers form naturally','Drizzle caramel sauce in a crosshatch pattern on top']},
+    benefits:[
+      {icon:'⚡', title:'Sustained Energy', desc:'Light roast retains more caffeine (85mg). Vanilla and milk moderate the release for a longer-lasting lift.'},
+      {icon:'💪', title:'Pre-Workout Boost', desc:'Ideal 30 min before exercise — caffeine enhances endurance and fat oxidation during moderate activity.'},
+      {icon:'🧘', title:'Stress Relief', desc:'Vanilla aroma has been shown to reduce anxiety and lower heart rate by 5–10%.'},
+      {icon:'🫁', title:'Magnesium Source', desc:'Colombian beans are notably high in magnesium, supporting muscle function and sleep quality.'}
+    ]
+  },
+  espresso: {
+    name:'Espresso', price:160,
+    img:'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=900&q=85',
+    eyebrow:'Single Origin · Brazil',
+    tagline:'"The foundation of all great coffee. Pure. Concentrated. Unapologetic."',
+    origin:{ country:'Brazil', region:'Cerrado Mineiro', altitude:'900–1,200m', process:'Natural (Dry)', bean:'Yellow Bourbon', harvest:'May – Sep',
+      story:'Brazil\'s Cerrado Mineiro plateau is a UNESCO-recognised coffee region prized for its consistent microclimate. <strong>Yellow Bourbon</strong> — a rare natural mutation of the original Bourbon variety — produces beans with extraordinary chocolate depth and low acidity. Cherries are sun-dried whole for up to 35 days, allowing the fruit to infuse sweetness directly into the bean.' },
+    roast:[
+      {step:'Natural Drying', desc:'Cherries dry whole on raised African beds for 30–35 days, turned every 6 hours. Slow drying = deep fruit and chocolate complexity.'},
+      {step:'Milling & Grading', desc:'Dried cherries are hulled, then sorted by density and screen size. Only Size 17+ beans are selected for our espresso.'},
+      {step:'Dark Roast at 220°C', desc:'Roasted to second crack — developing the intense chocolate, tobacco, and walnut notes that make Brazilian espresso legendary.'},
+      {step:'Blend Consistency', desc:'We taste each roast batch against a reference sample. The goal: your espresso tastes identical every single time.'}
+    ],
+    brew:{method:'Espresso Machine', temp:'94°C', ratio:'1:2', time:'22–25 sec',
+      steps:['Grind 20g very fine — like powdered sugar texture','Distribute and tamp at 30 lbs, perfectly level','Start extraction — aim for 7–9 seconds pre-infusion','Total brew time: 22–25 seconds for 40ml yield','Look for tiger-striping in the crema — that\'s the good stuff','Serve immediately in a pre-warmed demitasse cup']},
+    benefits:[
+      {icon:'🏃', title:'Peak Performance', desc:'Highest caffeine-to-volume ratio of any drink — 65mg in just 40ml. Ideal for a fast, clean boost.'},
+      {icon:'🔥', title:'Metabolism Boost', desc:'Espresso increases metabolic rate by 3–11% and enhances fat burning during physical activity.'},
+      {icon:'🧬', title:'Antioxidant Dense', desc:'Dark roast creates unique antioxidants (N-methylpyridinium) that protect cells from oxidative damage.'},
+      {icon:'❤️', title:'Heart Health', desc:'Studies show 3–5 espresso shots/day associated with reduced risk of cardiovascular disease and stroke.'}
+    ]
+  },
+  frappe: {
+    name:'Frappe', price:290,
+    img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=85',
+    eyebrow:'Single Origin · Guatemala',
+    tagline:'"Chilled, frothy, indulgent — a cold coffee built for Indian summers."',
+    origin:{ country:'Guatemala', region:'Antigua', altitude:'1,500–1,700m', process:'Washed', bean:'Bourbon & Caturra', harvest:'Dec – Mar',
+      story:'Antigua, Guatemala is surrounded by three volcanoes whose ash enriches the soil with rare minerals. <strong>Bourbon and Caturra varieties</strong> grown here develop remarkable body and dark chocolate character. Our frappe base uses a cold-brew concentrate made from these beans, steeped for 18 hours at 4°C.' },
+    roast:[
+      {step:'Volcanic Soil Advantage', desc:'Antigua\'s proximity to Fuego volcano means unusually phosphorus-rich soil — this directly contributes to the bean\'s dense, chocolatey body.'},
+      {step:'Washed Processing', desc:'Pulped and fermented for 18–36 hours in spring water tanks, then sun-dried on patios for 2 weeks.'},
+      {step:'Medium Roast at 200°C', desc:'Medium roast preserves the brightness needed to shine through ice, while developing enough body to hold up to milk and blending.'},
+      {step:'Cold Brew Concentration', desc:'We steep coarsely ground beans in cold water for 18 hours at 4°C. The result is a concentrate 2× stronger than hot espresso.'}
+    ],
+    brew:{method:'Cold Brew Blend', temp:'Cold (4°C base)', ratio:'1:8 cold brew', time:'18 hr steep + blend',
+      steps:['Coarsely grind 60g Guatemala beans','Steep in 480ml cold filtered water for 18 hours','Strain through fine mesh — you have your concentrate','Blend concentrate with 80ml milk and 3 ice cubes','Blend on high for 45 seconds until frothy','Pour into a tall glass, top with whipped cream']},
+    benefits:[
+      {icon:'🌡️', title:'Cooling Effect', desc:'Cold coffee absorbs more slowly — a gradual energy lift without the spike and crash of hot espresso.'},
+      {icon:'💧', title:'Hydration Friendly', desc:'Cold brew is less acidic than hot coffee, making it easier on the stomach and better for daily hydration.'},
+      {icon:'🎯', title:'Focus & Flow', desc:'18-hour steep extracts more L-theanine — an amino acid promoting calm focus without jitteriness.'},
+      {icon:'🍫', title:'Mood Lift', desc:'Chocolate notes in Guatemala beans mirror the effect of dark chocolate — triggering dopamine release naturally.'}
+    ]
+  },
+  americano: {
+    name:'Americano', price:190,
+    img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=900&q=85',
+    eyebrow:'Single Origin · Kenya',
+    tagline:'"Bold, bright, and unyielding — like the highlands it came from."',
+    origin:{ country:'Kenya', region:'Nyeri', altitude:'1,700–2,100m', process:'Double Washed', bean:'SL28 & SL34', harvest:'Oct – Dec',
+      story:'Nyeri, Kenya is home to the legendary <strong>SL28 and SL34 varieties</strong> — developed by Scott Laboratories in the 1930s and considered among the finest coffee genetics on earth. These beans have a naturally dense structure that survives the Americano\'s hot water dilution and still delivers a vivid, wine-like acidity and blackcurrant depth.' },
+    roast:[
+      {step:'Double Washing (AA Grade)', desc:'Kenyan AA processing involves two rounds of washing and fermentation — producing exceptionally clean, vibrant flavour clarity.'},
+      {step:'Sun Drying on Raised Beds', desc:'Beans dry for 2–3 weeks on African raised beds, turned 6–8 times daily to ensure even drying.'},
+      {step:'City+ Roast at 210°C', desc:'Stopped just past City roast to lock in Nyeri\'s famous blackcurrant acidity before it roasts out at darker temperatures.'},
+      {step:'Cupping Score', desc:'This lot scored 87.5 on the SCA cupping scale — specialty grade begins at 80. We only stock 85+.'}
+    ],
+    brew:{method:'Espresso + Hot Water', temp:'92°C shot, 80°C water', ratio:'1:6 total', time:'25 sec shot + dilute',
+      steps:['Pull a 30ml double espresso (22g dose, fine grind)','Pre-heat your mug with hot water, then discard','Add 150ml hot water (80°C — not boiling) to the mug first','Pour espresso over the water — not the other way around','This preserves the crema on top for aroma and mouthfeel','No sugar needed — Kenyan beans have natural sweetness']},
+    benefits:[
+      {icon:'🫀', title:'Heart Protective', desc:'Kenyan SL28 is exceptionally high in chlorogenic acids, associated with reduced blood pressure and arterial inflammation.'},
+      {icon:'📚', title:'Study Companion', desc:'Long-extraction, lower-intensity caffeine makes Americano ideal for extended study sessions.'},
+      {icon:'⚖️', title:'Calorie-Free', desc:'Pure espresso + water = 5 calories. The cleanest, most virtuous coffee on our menu.'},
+      {icon:'🦷', title:'Gut Friendly', desc:'Hot water dilution reduces espresso\'s acidity significantly — gentler on tooth enamel and stomach lining.'}
+    ]
+  },
+  vietfrappe: {
+    name:'Vietnamese Frappe', price:280,
+    img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900&q=85',
+    eyebrow:'Single Origin · Vietnam',
+    tagline:'"Robusta meets sweetness — bold, earthy, and completely unlike anything else."',
+    origin:{ country:'Vietnam', region:'Dak Lak Province', altitude:'400–700m', process:'Wet Hulled', bean:'Robusta (Coffea canephora)', harvest:'Nov – Feb',
+      story:'Vietnam is the world\'s second-largest coffee producer, and the Central Highlands of <strong>Dak Lak</strong> are its heartland. Unlike delicate Arabica, Robusta has twice the caffeine, fuller body, and earthy-chocolatey depth. We use sweetened condensed milk — the traditional Vietnamese way — making this one of the most culturally authentic coffees on our menu.' },
+    roast:[
+      {step:'Wet Hulled (Giling Basah)', desc:'Unique to Southeast Asia — beans are hulled at 50% moisture, creating the distinctive bold body and low acidity of Vietnamese coffee.'},
+      {step:'Butter Roast Tradition', desc:'Vietnamese roasters traditionally roast Robusta with butter — we honour this with a dry roast that mimics those caramel notes.'},
+      {step:'Dark Roast at 225°C', desc:'Full second crack roast — maximising Robusta\'s natural chocolate and smoky depth while taming its raw earthiness.'},
+      {step:'Phin Filter Grind', desc:'Ground coarser than espresso, designed for slow drip through a traditional Vietnamese Phin filter over 4–5 minutes.'}
+    ],
+    brew:{method:'Phin Filter + Blend', temp:'96°C', ratio:'1:4 concentrate', time:'4–5 min drip',
+      steps:['Add 25g coarsely-ground Robusta to a Phin filter','Pre-wet grounds with 10ml hot water, wait 30 sec','Pour 100ml water at 96°C — place lid on Phin','Drip slowly over 4–5 minutes into a glass with ice','Add 2 tbsp sweetened condensed milk (non-negotiable)','Stir vigorously, add more ice, and serve immediately']},
+    benefits:[
+      {icon:'⚡', title:'Double Caffeine', desc:'Robusta has 2.7% caffeine vs Arabica\'s 1.5% — the highest natural caffeine on our menu (120mg+).'},
+      {icon:'💡', title:'Intense Focus', desc:'High caffeine combined with naturally occurring theacrine provides extended mental clarity for exams or deadlines.'},
+      {icon:'🛡️', title:'Antioxidant Powerhouse', desc:'Robusta has 60% more antioxidants than Arabica, offering superior protection against oxidative stress.'},
+      {icon:'🍯', title:'Natural Sweetness', desc:'Condensed milk provides slow-release lactose energy — sustaining you longer than black coffee alone.'}
+    ]
+  }
+};
+
+function openPanel(id) {
+  const c = coffees[id];
+  document.getElementById('panelImg').src = c.img;
+  document.getElementById('panelEyebrow').textContent = c.eyebrow;
+  document.getElementById('panelTitle').textContent = c.name;
+  document.getElementById('panelTagline').textContent = c.tagline;
+  document.getElementById('panelPrice').textContent = '₹' + c.price;
+  document.getElementById('panelCartBtn').onclick = () => addCart(c.name, c.price);
+  populateOrigin(c); populateRoast(c); populateBrew(c); populateBenefits(c);
+  switchTab('origin', document.querySelector('.tab-btn'));
+  document.getElementById('detailPanel').classList.add('open');
+  document.getElementById('overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  document.getElementById('detailPanel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function populateOrigin(c) {
+  const o = c.origin;
+  document.getElementById('tab-origin').innerHTML = `
+    <div class="origin-grid">
+      <div class="origin-stat"><div class="label">Country</div><div class="value">${o.country}</div><div class="sub">${o.region}</div></div>
+      <div class="origin-stat"><div class="label">Altitude</div><div class="value">${o.altitude}</div><div class="sub">Above sea level</div></div>
+      <div class="origin-stat"><div class="label">Bean Variety</div><div class="value">${o.bean}</div><div class="sub">Species</div></div>
+      <div class="origin-stat"><div class="label">Process</div><div class="value">${o.process}</div><div class="sub">Harvest: ${o.harvest}</div></div>
+    </div>
+    <div class="origin-story">${o.story}</div>`;
+}
+
+function populateRoast(c) {
+  document.getElementById('tab-roast').innerHTML = `<div class="roast-steps">${c.roast.map((r,i) => `
+    <div class="roast-step"><div class="roast-num">${i+1}</div><div><h4>${r.step}</h4><p>${r.desc}</p></div></div>`).join('')}</div>`;
+}
+
+function populateBrew(c) {
+  const b = c.brew;
+  document.getElementById('tab-brew').innerHTML = `
+    <div class="brew-method"><div class="brew-icon">☕</div><div><h4>${b.method}</h4><p>Temp: ${b.temp} · Ratio: ${b.ratio} · Time: ${b.time}</p></div></div>
+    <div class="brew-steps">${b.steps.map((s,i) => `<div class="brew-step"><div class="step-num">Step ${i+1}</div><p>${s}</p></div>`).join('')}</div>`;
+}
+
+function populateBenefits(c) {
+  document.getElementById('tab-benefits').innerHTML = `<div class="benefits-grid">${c.benefits.map(b => `
+    <div class="benefit-card"><div class="benefit-icon">${b.icon}</div><h4>${b.title}</h4><p>${b.desc}</p></div>`).join('')}</div>`;
+}
+
+let cartCount = 0, toastTimer;
+function addCart(name, price) {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  const t = document.getElementById('toast');
+  t.textContent = `✓ ${name} added · ₹${price}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, {threshold:0.1});
+reveals.forEach(r => obs.observe(r));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closePanel(); });
+</script>
+</body>
+</html>
